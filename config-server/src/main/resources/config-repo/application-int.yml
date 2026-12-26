@@ -1,0 +1,16 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:int-kafka.aegisonebank.internal:9092}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://int-eureka.aegisonebank.internal:8999/eureka/}
+
+logging:
+  level:
+    root: INFO
+    com.aegisone: INFO

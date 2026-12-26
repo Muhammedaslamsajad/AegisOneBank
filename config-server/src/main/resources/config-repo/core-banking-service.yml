@@ -1,0 +1,14 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${CORE_BANKING_DB_HOST:localhost}:${CORE_BANKING_DB_PORT:5435}/${CORE_BANKING_DB_NAME:core_banking_db}
+    username: ${CORE_BANKING_DB_USER}
+    password: ${CORE_BANKING_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+aegisone:
+  kafka:
+    topics:
+      account-events: account-events

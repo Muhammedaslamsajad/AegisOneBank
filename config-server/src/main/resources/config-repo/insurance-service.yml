@@ -1,0 +1,14 @@
+server:
+  port: 8083
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${INSURANCE_DB_HOST:localhost}:${INSURANCE_DB_PORT:5435}/${INSURANCE_DB_NAME:insurance_db}
+    username: ${INSURANCE_DB_USER:${REQUEST_INTAKE_DB_USER}}
+    password: ${INSURANCE_DB_PASSWORD:${REQUEST_INTAKE_DB_PASSWORD}}
+    driver-class-name: org.postgresql.Driver
+
+aegisone:
+  kafka:
+    topics:
+      insurance-events: insurance-events
