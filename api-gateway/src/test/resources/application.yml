@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    config:
+      enabled: false
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: core-banking-service
+              uri: lb://core-banking-service
+              predicates:
+                - Path=/api/v1/accounts/**,/api/v1/transactions/**
+            - id: credit-card-service
+              uri: lb://credit-card-service
+              predicates:
+                - Path=/api/v1/cards/**
+            - id: insurance-service
+              uri: lb://insurance-service
+              predicates:
+                - Path=/api/v1/policies/**,/api/v1/insurance/**
+            - id: request-intake-service
+              uri: lb://request-intake-service
+              predicates:
+                - Path=/api/v1/requests/**
+
+eureka:
+  client:
+    enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+aegisone:
+  security:
+    jwt:
+      secret: aegisonebank-dev-jwt-secret-key-at-least-32-bytes
