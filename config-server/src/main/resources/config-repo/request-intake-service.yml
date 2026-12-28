@@ -1,0 +1,16 @@
+server:
+  port: 8084
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${REQUEST_INTAKE_DB_HOST:localhost}:${REQUEST_INTAKE_DB_PORT:5435}/${REQUEST_INTAKE_DB_NAME:request_intake_db}
+    username: ${REQUEST_INTAKE_DB_USER}
+    password: ${REQUEST_INTAKE_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8999/eureka/}
+  instance:
+    prefer-ip-address: true
